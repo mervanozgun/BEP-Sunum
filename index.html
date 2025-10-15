@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEP - Lise Öğretmenleri için Kapsamlı Rehber</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            background-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--secondary) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB2aWV3Qm94PSIwIDAgMTIwMCA4MDAiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxwYXRoIGZpbGw9IiNmZmZmZmYwMiIgZD0iTTAgNDAwYzAtMjIwLjkxIDE3OS4wOS00MDAgNDAwLTQwMHM0MDAgMTc5LjA5IDQwMCA0MDBjMCAyMjAuOTEtMTc5LjA5IDQwMC00MDAgNDAwUzAgNjIwLjkxIDAgNDAweiIvPjwvc3ZnPg==');
+            background-size: cover;
+            opacity: 0.05;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            overflow: hidden;
+            margin-bottom: 25px;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            border-radius: 12px 12px 0 0 !important;
+            font-weight: 600;
+            padding: 20px 25px;
+            border-bottom: none;
+        }
+        
+        .card-body {
+            padding: 30px;
+        }
+        
+        .feature-box {
+            text-align: center;
+            padding: 40px 25px;
+            border-radius: 12px;
+            background-color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 50px;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            display: inline-block;
+            width: 90px;
+            height: 90px;
+            line-height: 90px;
+            border-radius: 50%;
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .step-card {
+            text-align: center;
+            padding: 40px 25px;
+            border-radius: 12px;
+            background-color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            position: relative;
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px var(--secondary);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.08), rgba(231, 76, 60, 0.08));
+            padding: 25px;
+            border-left: 5px solid var(--secondary);
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        
+        .accordion-button {
+            font-weight: 600;
+            padding: 20px;
+            background-color: white;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 10px;
+            border-radius: 8px !important;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .accordion-button:focus {
+            box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+        
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 100px 0 60px;
+            }
+            
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .card-body {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .feature-box, .step-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-graduation-cap me-2"></i>BEP Rehberi
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#nedir">BEP Nedir?</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#hazirlama">Hazırlama Süreci</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#destek-egitim">Destek Eğitim</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#ornekler">Örnekler</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#sss">SSS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#yillik-plan">Yıllık Plan</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+                    <h1 class="hero-title">Bireyselleştirilmiş Eğitim Programı (BEP)</h1>
+                    <p class="hero-subtitle">Lise Öğretmenleri için Kapsamlı Uygulama Rehberi</p>
+                    <a href="#nedir" class="btn btn-light btn-lg mt-3 px-4 py-3">
+                        Keşfet <i class="fas fa-arrow-down ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEP Nedir Section -->
+    <section id="nedir" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Bireyselleştirilmiş Eğitim Programı (BEP) Nedir?</h2>
+            
+            <div class="row mb-5">
+                <div class="col-md-6" data-aos="fade-right">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-info-circle me-2"></i>BEP Tanımı</h4>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Bireyselleştirilmiş Eğitim Programı (BEP), özel eğitim ihtiyacı olan öğrencilerin kendilerine özgü eğitsel gereksinimlerini karşılamak üzere uygun eğitim-öğretim ortamlarından ve destek eğitim hizmetlerinden en üst düzeyde yararlanmasını sağlamak amacıyla aile, öğretmen ve uzmanların iş birliğiyle hazırlanmış yazılı dokümandır.</p>
+                            <p class="card-text">BEP, öğrencinin bireysel farklılıkları ve ihtiyaçları doğrultusunda öğrenciye özgü çizilen bir yol haritasıdır ve merkezinde öğrencinin kendisi vardır.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-balance-scale me-2"></i>Yasal Dayanak</h4>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">BEP, ülkemizde 1997 yılında kabul edilen 573 sayılı Kanun Hükmünde Kararname ile yasal bir zorunluluk haline gelmiştir. Ayrıca Millî Eğitim Bakanlığı'nın ilgili yönetmelikleriyle de düzenlenmiştir.</p>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-check text-success me-2"></i>Özel Eğitim Hizmetleri Yönetmeliği (2018)</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-check text-success me-2"></i>Ortaöğretim Kurumları Yönetmeliği (2020)</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-check text-success me-2"></i>Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliği (2014)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="card" data-aos="zoom-in">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-star me-2"></i>Neden BEP Hazırlanmalıdır?</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4 mb-4">
+                                    <div class="feature-box">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-user-graduate"></i>
+                                        </div>
+                                        <h5>Öğrenci Odaklı</h5>
+                                        <p>Öğrencinin bireysel ihtiyaçlarına odaklanır ve gelişimini izlemeyi sağlar.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <div class="feature-box">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-chart-line"></i>
+                                        </div>
+                                        <h5>İlerlemeyi Kaydetme</h5>
+                                        <p>Öğrencinin akademik ve sosyal gelişimini sistematik şekilde takip eder.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <div class="feature-box">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-handshake"></i>
+                                        </div>
+                                        <h5>İş Birliği</h5>
+                                        <p>Öğretmen, aile ve uzmanlar arasında iş birliği sağlar.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <div class="feature-box">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-clipboard-check"></i>
+                                        </div>
+                                        <h5>Yasal Zorunluluk</h5>
+                                        <p>MEB mevzuatına göre özel eğitim ihtiyacı olan tüm öğrenciler için BEP hazırlanması zorunludur.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <div class="feature-box">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-road"></i>
+                                        </div>
+                                        <h5>Yol Haritası</h5>
+                                        <p>Öğretmenlere ve ailelere eğitim sürecinde neyin, nasıl ve ne süreyle yapılacağına ilişkin bir yol haritası sunar.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <div class="feature-box">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-graduation-cap"></i>
+                                        </div>
+                                        <h5>Eğitim Kalitesi</h5>
+                                        <p>Kaynaştırma/bütünleştirme yoluyla eğitim uygulamalarının niteliğinin artırılmasına katkı sağlar.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEP Hazırlama Süreci -->
+    <section id="hazirlama" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">BEP Hazırlama Süreci</h2>
+            
+            <div class="row mb-5">
+                <div class="col-md-8 mx-auto">
+                    <div class="card" data-aos="fade-up">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-sitemap me-2"></i>BEP Hazırlama Aşamaları</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="timeline">
+                                <div class="timeline-item" data-aos="fade-right">
+                                    <h5>1. Bilgi Toplama</h5>
+                                    <p>Öğrenci hakkında kişisel, akademik, sağlık ve gelişim bilgileri toplanır. Tanı, aile bilgileri, sağlık durumu, akademik başarı, sosyal davranış, iletişim becerileri, yetenekleri ve ilgileri, öğrenme biçimleri gibi konularda detaylı bilgi toplanır.</p>
+                                </div>
+                                <div class="timeline-item" data-aos="fade-right" data-aos-delay="100">
+                                    <h5>2. Eğitsel Performans Değerlendirmesi</h5>
+                                    <p>Öğrencinin güçlü ve geliştirilmesi gereken yönleri belirlenir. Gözlem, görüşme, kaba değerlendirme formları, yazılı sınavlar, hata analizi, çalışma örneği analizi gibi informal değerlendirme araçları kullanılır.</p>
+                                </div>
+                                <div class="timeline-item" data-aos="fade-right" data-aos-delay="200">
+                                    <h5>3. Öncelikli İhtiyaçların Belirlenmesi</h5>
+                                    <p>Eğitsel performansa dayalı olarak öncelikli öğrenme ihtiyaçları belirlenir. Öğrencinin eğitsel performansı doğrultusunda öncelikli olarak öğrenme ihtiyacı olduğu alanlar tespit edilir.</p>
+                                </div>
+                                <div class="timeline-item" data-aos="fade-right" data-aos-delay="300">
+                                    <h5>4. Amaçların Belirlenmesi</h5>
+                                    <p>Uzun ve kısa dönemli amaçlar belirlenir. Uzun dönemli amaçlar genellikle bir eğitim öğretim yılı içerisinde öğrencinin kazanması beklenen hedefleri içerir. Kısa dönemli amaçlar ise uzun dönemli amaçlara ulaşmak için oluşturulan daha özel ve ayrıntılı hedeflerdir.</p>
+                                </div>
+                                <div class="timeline-item" data-aos="fade-right" data-aos-delay="400">
+                                    <h5>5. Strateji ve Kaynakların Belirlenmesi</h5>
+                                    <p>Amaçlara ulaşmak için kullanılacak yöntem, teknik ve materyaller belirlenir. Materyal desteği, eğitim-öğretim ortamının düzenlenmesi, öğretim yöntem ve tekniklerin belirlenmesi gibi konular planlanır.</p>
+                                </div>
+                                <div class="timeline-item" data-aos="fade-right" data-aos-delay="500">
+                                    <h5>6. Değerlendirme Tarihinin Belirlenmesi</h5>
+                                    <p>BEP'in değerlendirileceği tarih ve yöntem belirlenir. BEP içeriğinde yer verilen amaçlara ne kadar ulaşıldığının değerlendirilmesi için tarihe karar verilir.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6" data-aos="fade-up">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-users me-2"></i>BEP Geliştirme Birimi</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>BEP geliştirme birimi şu üyelerden oluşur:</p>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-user-tie text-primary me-2"></i>Okul müdürü veya müdür yardımcısı (başkan)</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-user-friends text-primary me-2"></i>Öğrencinin velisi</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-chalkboard-teacher text-primary me-2"></i>Sınıf öğretmeni/rehber öğretmen</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-book-reader text-primary me-2"></i>Alan öğretmenleri</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-user-md text-primary me-2"></i>Özel eğitim değerlendirme kurulundan bir üye (gerektiğinde)</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-user-graduate text-primary me-2"></i>Öğrencinin kendisi (mümkünse)</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-user-cog text-primary me-2"></i>Okul dışından uzmanlar (fizyoterapist, psikolog vb.)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-tasks me-2"></i>BEP İçeriği</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>BEP dosyasında şu bilgiler yer almalıdır:</p>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-id-card text-primary me-2"></i>Öğrencinin kişisel bilgileri</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-bullseye text-primary me-2"></i>Uzun ve kısa dönemli amaçlar</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-hands-helping text-primary me-2"></i>Destek eğitim hizmetlerine ilişkin bilgiler</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-chalkboard text-primary me-2"></i>Kullanılacak öğretim yöntem ve teknikleri</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-school text-primary me-2"></i>Eğitim ortamına ilişkin düzenlemeler</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-exclamation-triangle text-primary me-2"></i>Davranış problemlerine yönelik tedbirler</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-clipboard-list text-primary me-2"></i>Değerlendirme planı</li>
+                                <li class="list-group-item ps-0 border-0"><i class="fas fa-calendar-alt text-primary me-2"></i>BEP başlangıç ve bitiş tarihleri</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destek Eğitim Section -->
+    <section id="destek-egitim" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Destek Eğitim ve BEP İlişkisi</h2>
+            
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="card" data-aos="fade-up">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-question-circle me-2"></i>Destek Eğitim Planı Var, Neden BEP Yıllık Ders Planı Hazırlamalıyım?</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="highlight-box">
+                                <h5><i class="fas fa-lightbulb me-2 text-warning"></i>Önemli Farklar</h5>
+                                <p class="mb-0">Destek eğitim planı genellikle özel eğitim ve rehabilitasyon merkezlerinde uygulanan bir plandır ve daha çok temel becerilere odaklanır. BEP Yıllık Ders Planı ise öğrencinin okuldaki akademik programına entegre edilmiş, ders bazlı hedefleri içeren ve okul öğretmenleri tarafından uygulanan bir plandır.</p>
+                            </div>
+                            
+                            <p>Ders öğretmeni olarak BEP Yıllık Ders Planı hazırlamanızın nedenleri:</p>
+                            <ul>
+                                <li><strong>Akademik Entegrasyon:</strong> BEP, öğrencinin sınıf ortamında takip ettiği ders programına entegre edilmiş hedefler içerir.</li>
+                                <li><strong>Sınıf İçi Uygulamalar:</strong> Destek eğitim dışındaki zamanlarda, sınıf ortamında yapılacak uyarlamaları ve düzenlemeleri belirler.</li>
+                                <li><strong>Bütüncül Yaklaşım:</strong> Destek eğitimde kazanılan becerilerin sınıf ortamına genellenmesini sağlar.</li>
+                                <li><strong>Değerlendirme:</strong> Öğrencinin ders içindeki performansını değerlendirme ölçütlerini belirler.</li>
+                                <li><strong>Yasal Zorunluluk:</strong> MEB mevzuatına göre, kaynaştırma öğrencileri için BEP hazırlanması zorunludur.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="card" data-aos="fade-up">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-exchange-alt me-2"></i>Destek Eğitim ile BEP Karşılaştırması</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="comparison-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Özellik</th>
+                                            <th>Destek Eğitim Planı</th>
+                                            <th>BEP Yıllık Ders Planı</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Hazırlayan</strong></td>
+                                            <td>Özel eğitim ve rehabilitasyon merkezleri</td>
+                                            <td>Okul BEP Geliştirme Birimi (ders öğretmenleri dahil)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Odak</strong></td>
+                                            <td>Temel beceriler, akademik destek, sosyal beceriler</td>
+                                            <td>Ders kazanımları, akademik hedefler, sınıf içi uyum</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Uygulama Yeri</strong></td>
+                                            <td>Destek eğitim odası, rehabilitasyon merkezi</td>
+                                            <td>Sınıf ortamı, okul geneli</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Zaman</strong></td>
+                                            <td>Destek eğitim saatleri içinde</td>
+                                            <td>Tüm eğitim-öğretim sürecinde</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Değerlendirme</strong></td>
+                                            <td>Destek eğitimdeki ilerleme</td>
+                                            <td>Ders başarısı, sınıf içi performans</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Yasal Dayanak</strong></td>
+                                            <td>Özel Eğitim Hizmetleri Yönetmeliği</td>
+                                            <td>Özel Eğitim Hizmetleri Yönetmeliği, Ortaöğretim Kurumları Yönetmeliği</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Örnekler Section -->
+    <section id="ornekler" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">BEP Uygulama Örnekleri</h2>
+            
+            <div class="row">
+                <div class="col-md-6" data-aos="fade-right">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-book-open me-2"></i>Lise Öğrencisi - Öğrenme Güçlüğü</h4>
+                        </div>
+                        <div class="card-body">
+                            <h5>Öğrenci Profili:</h5>
+                            <p>10. sınıf öğrencisi, özel öğrenme güçlüğü tanısı var. Fizik dersinde zorlanıyor.</p>
+                            
+                            <h5>Uzun Dönemli Amaç:</h5>
+                            <p>Fizik dersindeki temel kavramları anlama ve uygulama becerisi geliştirme.</p>
+                            
+                            <h5>Kısa Dönemli Amaçlar:</h5>
+                            <ul>
+                                <li>Kütle ve hacim kavramlarını ayırt etme</li>
+                                <li>Hareket çeşitlerini sınıflandırma</li>
+                                <li>Basit fizik problemlerini çözme</li>
+                                <li>Fiziksel olayları günlük hayatla ilişkilendirme</li>
+                            </ul>
+                            
+                            <h5>Destek Hizmetler:</h5>
+                            <ul>
+                                <li>Haftada 4 saat destek eğitim odası</li>
+                                <li>Bireyselleştirilmiş çalışma kağıtları</li>
+                                <li>Görsel materyallerle desteklenmiş anlatım</li>
+                                <li>Ek süre ve sözlü değerlendirme seçeneği</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Etkili BEP İçin İpuçları</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="highlight-box">
+                                <h6><i class="fas fa-check-circle text-success me-2"></i>Ölçülebilir Amaçlar Yazın</h6>
+                                <p class="mb-0">Amaçlar gözlemlenebilir ve ölçülebilir olmalıdır. Örneğin: "Öğrenci, 5 denemenin 4'ünde iki basamaklı sayılarla toplama işlemini doğru yapar."</p>
+                            </div>
+                            
+                            <div class="highlight-box">
+                                <h6><i class="fas fa-check-circle text-success me-2"></i>Gerçekçi Hedefler Koyun</h6>
+                                <p class="mb-0">Amaçlar ne çok zor ne de çok kolay olmalı, öğrencinin mevcut performansına uygun olmalıdır.</p>
+                            </div>
+                            
+                            <div class="highlight-box">
+                                <h6><i class="fas fa-check-circle text-success me-2"></i>Aileyi Sürece Dahil Edin</h6>
+                                <p class="mb-0">Aile, çocuğu hakkında en iyi bilgiye sahip kişidir. Görüşlerini alın ve sürece aktif katılımlarını sağlayın.</p>
+                            </div>
+                            
+                            <div class="highlight-box">
+                                <h6><i class="fas fa-check-circle text-success me-2"></i>Düzenli Değerlendirme Yapın</h6>
+                                <p class="mb-0">BEP'i düzenli aralıklarla değerlendirin ve gerekirse revize edin.</p>
+                            </div>
+                            
+                            <div class="highlight-box">
+                                <h6><i class="fas fa-check-circle text-success me-2"></i>İş Birliği İçinde Çalışın</h6>
+                                <p class="mb-0">Destek eğitim öğretmenleri, rehber öğretmen ve diğer branş öğretmenleriyle iş birliği yapın.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SSS Section -->
+    <section id="sss" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Sıkça Sorulan Sorular</h2>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="accordion" id="faqAccordion">
+                        <!-- Soru 1 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up">
+                            <h2 class="accordion-header" id="heading1">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                    1. BEP hangi öğrenciler için hazırlanır?
+                                </button>
+                            </h2>
+                            <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Özel eğitim ihtiyacı olan ve kaynaştırma/bütünleştirme yoluyla eğitimlerine devam eden tüm öğrenciler için BEP hazırlanması yasal bir zorunluluktur. Bu kapsamda; özel öğrenme güçlüğü, zihinsel yetersizlik, işitme yetersizliği, görme yetersizliği, otizm spektrum bozukluğu, bedensel yetersizlik, dil ve konuşma güçlüğü, dikkat eksikliği ve hiperaktivite bozukluğu (DEHB) ve üstün yetenekli öğrenciler için BEP hazırlanır.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 2 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="50">
+                            <h2 class="accordion-header" id="heading2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                    2. BEP'i kim hazırlar?
+                                </button>
+                            </h2>
+                            <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP, BEP Geliştirme Birimi tarafından hazırlanır. Bu birimde okul müdürü veya müdür yardımcısı (başkan), öğrencinin velisi, sınıf öğretmeni/rehber öğretmen, alan öğretmenleri, özel eğitim değerlendirme kurulundan bir üye (gerektiğinde) ve öğrencinin kendisi (mümkünse) yer alır. Ayrıca gerektiğinde okul dışından uzmanlar (fizyoterapist, psikolog vb.) da birim toplantılarına davet edilebilir.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 3 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="100">
+                            <h2 class="accordion-header" id="heading3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                    3. BEP ne kadar süre için hazırlanır?
+                                </button>
+                            </h2>
+                            <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP genellikle bir eğitim-öğretim yılı için hazırlanır ve geçerliliği eğitim-öğretim yılının başında başlar ve sonunda sona erer. Ancak öğrencinin ihtiyaçları doğrultusunda yıl içinde de revize edilebilir. Öğrencinin özel eğitim ihtiyacının belirlenmesinden sonra herhangi bir zaman diliminde de BEP hazırlanabilir.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 4 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="150">
+                            <h2 class="accordion-header" id="heading4">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                                    4. BEP'te değişiklik yapılabilir mi?
+                                </button>
+                            </h2>
+                            <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Evet, BEP'te değişiklik yapılabilir. Eğitim-öğretim yılının başında BEP'te belirlenen amaçlar, yöntemler, teknikler ve materyaller uygulama sırasında etkililik anlamında değerlendirilir ve öğrenci düzeyine uygun olmadığı görülürse yıl içerisinde değiştirilebilir. Amaçların içeriği genişletilebilir, daraltılabilir ya da amaçlar çıkartılıp yenileri eklenebilir.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 5 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="200">
+                            <h2 class="accordion-header" id="heading5">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5">
+                                    5. BEP'in yasal dayanağı nedir?
+                                </button>
+                            </h2>
+                            <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP'in yasal dayanakları şunlardır:
+                                    <ul>
+                                        <li>573 sayılı Kanun Hükmünde Kararname (1997)</li>
+                                        <li>Özel Eğitim Hizmetleri Yönetmeliği (2018)</li>
+                                        <li>Ortaöğretim Kurumları Yönetmeliği (2020)</li>
+                                        <li>Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliği (2014)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 6 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="250">
+                            <h2 class="accordion-header" id="heading6">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6">
+                                    6. BEP hazırlarken nelere dikkat edilmelidir?
+                                </button>
+                            </h2>
+                            <div id="collapse6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP hazırlarken dikkat edilmesi gereken noktalar:
+                                    <ul>
+                                        <li>Öğrenci merkezli olmalıdır</li>
+                                        <li>Amaçlar ölçülebilir ve gözlemlenebilir olmalıdır</li>
+                                        <li>Gerçekçi ve ulaşılabilir hedefler konulmalıdır</li>
+                                        <li>Aile ve tüm ilgili öğretmenler sürece dahil edilmelidir</li>
+                                        <li>Değerlendirme süreçleri planlanmalıdır</li>
+                                        <li>Esnek olmalı, gerektiğinde revize edilebilmelidir</li>
+                                        <li>Günlük planlara yansıtılmalıdır</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 7 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="300">
+                            <h2 class="accordion-header" id="heading7">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse7">
+                                    7. BEP'te uzun ve kısa dönemli amaçlar nasıl belirlenir?
+                                </button>
+                            </h2>
+                            <div id="collapse7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Uzun dönemli amaçlar genellikle bir eğitim öğretim yılı içerisinde öğrencinin kazanması beklenen hedefleri içerir. Kısa dönemli amaçlar ise uzun dönemli amaçlara ulaşmak için oluşturulan daha özel ve ayrıntılı hedeflerdir. Amaçlar belirlenirken şunlara dikkat edilmelidir:
+                                    <ul>
+                                        <li>Amaç ifadelerinin öznesi olarak öğrencinin ismi belirtilmelidir</li>
+                                        <li>Öncelikli ve işlevsel hedefler olmalıdır</li>
+                                        <li>Ulaşılabilir ve gerçekçi bir biçimde belirlenmelidir</li>
+                                        <li>Sade, açık ve anlaşılır bir şekilde yazılmalıdır</li>
+                                        <li>Basitten zora doğru sıralanmalıdır</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 8 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="350">
+                            <h2 class="accordion-header" id="heading8">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse8">
+                                    8. BEP'te ölçme ve değerlendirme nasıl yapılır?
+                                </button>
+                            </h2>
+                            <div id="collapse8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP'te ölçme ve değerlendirme iki şekilde yapılır:
+                                    <ol>
+                                        <li><strong>Öğretim süresince:</strong> Öğretim süresince BEP'te belirtilen amaçlara ulaşılıp ulaşılmadığının anlaşılması ve öğrencinin performans değişikliklerini gözlemlemek için değerlendirme yapılır.</li>
+                                        <li><strong>Yılsonu:</strong> Eğitim-öğretim yılının sonunda BEP'te yer alan amaçlara ne düzeyde ulaşıldığını görmek için değerlendirme yapılır. BEP'te yer alan ve ulaşılamayan amaçlar varsa bir sonraki eğitim-öğretim yılına nasıl aktarılıp aktarılamayacağının kararı verilir.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 9 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="400">
+                            <h2 class="accordion-header" id="heading9">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse9">
+                                    9. BEP geliştirme birimi toplantıları ne sıklıkla yapılır?
+                                </button>
+                            </h2>
+                            <div id="collapse9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP geliştirme birimi ders yılının başında oluşturularak birim toplantıları planlanır. İhtiyaç duyulması halinde (örneğin dönem ortasında öğrencinin başka bir okula devam etmesi gerektiği bir durumda) aynı ders yılı içerisinde farklı zamanlarda da okulda BEP geliştirme birimi toplantısı yapılabilir. Toplantılar öğrenci odaklı olmalı, tüm üyelerin rahatlıkla görüşlerini paylaşabildiği bir ortam sağlanmalı ve öğrencinin potansiyelini en üst düzeyde kullanmasını hedeflemelidir.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 10 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="450">
+                            <h2 class="accordion-header" id="heading10">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse10">
+                                    10. Aileler BEP sürecine nasıl dahil edilir?
+                                </button>
+                            </h2>
+                            <div id="collapse10" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Aileler BEP geliştirme biriminin bir üyesi olarak BEP geliştirme toplantısına katılmalıdır. Çocuklarının ihtiyaçlarına uygun BEP hazırlanması için ailenin çocuğunun bilgilerini toplantıdaki diğer üyelerle paylaşması ve amaçların belirlenmesinde fikir ve önerilerini sunması son derece önemlidir. Aileler BEP geliştirme birimi toplantılarına katılamadığı durumlarda toplantıda alınan kararların ailenin görüşlerine sunularak paylaşılması gerekmektedir. Aileler alınan kararları onayladığında BEP'i imzalamalıdırlar.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 11 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="500">
+                            <h2 class="accordion-header" id="heading11">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse11">
+                                    11. Öğretmenler BEP sürecinde hangi sorumluluklara sahiptir?
+                                </button>
+                            </h2>
+                            <div id="collapse11" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Öğretmenlerin BEP sürecindeki sorumlulukları:
+                                    <ul>
+                                        <li>BEP geliştirme birimi toplantılarına katılmak</li>
+                                        <li>Öğrencinin performans düzeyini belirlemek</li>
+                                        <li>Uzun ve kısa dönemli amaçları belirlemek</li>
+                                        <li>Öğretim yöntem ve tekniklerini belirlemek</li>
+                                        <li>Uygun materyalleri seçmek veya geliştirmek</li>
+                                        <li>BEP'i uygulamak</li>
+                                        <li>Öğrencinin ilerlemesini değerlendirmek</li>
+                                        <li>Aile ile iş birliği yapmak</li>
+                                        <li>Gerektiğinde BEP'i revize etmek</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 12 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="550">
+                            <h2 class="accordion-header" id="heading12">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse12">
+                                    12. BEP ile destek eğitim planı arasındaki fark nedir?
+                                </button>
+                            </h2>
+                            <div id="collapse12" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP ve destek eğitim planı arasındaki temel farklar:
+                                    <ul>
+                                        <li><strong>BEP:</strong> Okulda hazırlanır, tüm eğitim-öğretim sürecini kapsar, akademik hedefleri içerir, BEP geliştirme birimi tarafından hazırlanır.</li>
+                                        <li><strong>Destek Eğitim Planı:</strong> Özel eğitim ve rehabilitasyon merkezlerinde hazırlanır, destek eğitim saatlerini kapsar, temel becerilere odaklanır, rehabilitasyon merkezi öğretmenleri tarafından hazırlanır.</li>
+                                    </ul>
+                                    İki plan birbirini tamamlayıcı niteliktedir. Destek eğitimde kazanılan becerilerin okul ortamında genellenmesi BEP ile sağlanır.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 13 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="600">
+                            <h2 class="accordion-header" id="heading13">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse13">
+                                    13. BEP hazırlarken kullanılabilecek ölçme araçları nelerdir?
+                                </button>
+                            </h2>
+                            <div id="collapse13" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP hazırlarken kullanılabilecek informal değerlendirme araçları:
+                                    <ul>
+                                        <li>Gözlem</li>
+                                        <li>Görüşme</li>
+                                        <li>Kaba değerlendirme formları</li>
+                                        <li>Yazılı sınavlar</li>
+                                        <li>Hata analizi</li>
+                                        <li>Çalışma örneği analizi</li>
+                                        <li>Ev ödevleri</li>
+                                        <li>Çalışma kâğıtları</li>
+                                        <li>Ölçüt bağımlı ölçü aracı</li>
+                                        <li>Davranış kayıt formları</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 14 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="650">
+                            <h2 class="accordion-header" id="heading14">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse14">
+                                    14. BEP'te davranış değiştirme planı nasıl hazırlanır?
+                                </button>
+                            </h2>
+                            <div id="collapse14" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP'te davranış değiştirme planı hazırlama süreci:
+                                    <ol>
+                                        <li>Davranış problemini tanımlayın</li>
+                                        <li>Davranışın sıklığı, süresi ve şiddetini belirleyin</li>
+                                        <li>Davranışın öncesindeki ve sonrasındaki olayları analiz edin</li>
+                                        <li>Davranışın işlevini belirleyin</li>
+                                        <li>Uygun müdahale stratejilerini seçin</li>
+                                        <li>Planı uygulayın ve veri toplayın</li>
+                                        <li>Planın etkililiğini değerlendirin</li>
+                                        <li>Gerektiğinde planı revize edin</li>
+                                    </ol>
+                                    Davranış değiştirme planı hazırlanırken okul rehberlik servisinden ve gerektiğinde okul dışı uzmanlardan destek alınabilir.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 15 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="700">
+                            <h2 class="accordion-header" id="heading15">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse15">
+                                    15. BEP'in etkililiği nasıl değerlendirilir?
+                                </button>
+                            </h2>
+                            <div id="collapse15" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP'in etkililiği şu şekilde değerlendirilir:
+                                    <ul>
+                                        <li>Öğrencinin BEP'te belirlenen amaçlara ulaşma düzeyi</li>
+                                        <li>Öğrencinin akademik başarısındaki gelişim</li>
+                                        <li>Öğrencinin sosyal becerilerindeki gelişim</li>
+                                        <li>Öğrencinin sınıf içi davranışlarındaki olumlu değişim</li>
+                                        <li>Ailenin ve öğretmenlerin memnuniyet düzeyi</li>
+                                        <li>Öğrencinin okula devam durumu ve okula uyumu</li>
+                                    </ul>
+                                    Değerlendirme sonuçlarına göre BEP revize edilebilir veya bir sonraki eğitim-öğretim yılı için yeni hedefler belirlenebilir.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 16 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="750">
+                            <h2 class="accordion-header" id="heading16">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse16">
+                                    16. BEP'te yer alan amaçlara ulaşılamazsa ne yapılır?
+                                </button>
+                            </h2>
+                            <div id="collapse16" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP'te yer alan amaçlara ulaşılamaması durumunda:
+                                    <ul>
+                                        <li>Amaçların uygunluğu gözden geçirilir</li>
+                                        <li>Öğretim yöntem ve teknikleri değerlendirilir</li>
+                                        <li>Kullanılan materyallerin uygunluğu kontrol edilir</li>
+                                        <li>Öğrencinin performans düzeyi yeniden değerlendirilir</li>
+                                        <li>Destek hizmetlerin yeterliliği incelenir</li>
+                                        <li>Gerektiğinde BEP revize edilir</li>
+                                        <li>Ulaşılamayan amaçlar bir sonraki eğitim-öğretim yılına aktarılabilir</li>
+                                    </ul>
+                                    BEP esnek bir plan olduğu için öğrencinin ihtiyaçları doğrultusunda sürekli güncellenebilir.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 17 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="800">
+                            <h2 class="accordion-header" id="heading17">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse17">
+                                    17. BEP hazırlama sürecinde karşılaşılan zorluklar nelerdir?
+                                </button>
+                            </h2>
+                            <div id="collapse17" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP hazırlama sürecinde karşılaşılabilecek zorluklar:
+                                    <ul>
+                                        <li>Zaman yetersizliği</li>
+                                        <li>Öğretmenlerin BEP konusunda yeterli bilgiye sahip olmaması</li>
+                                        <li>Aile katılımının sağlanamaması</li>
+                                        <li>Kaynak ve materyal eksikliği</li>
+                                        <li>Ölçme ve değerlendirme araçlarının yetersizliği</li>
+                                        <li>BEP geliştirme birimi üyeleri arasında koordinasyon eksikliği</li>
+                                        <li>BEP'in uygulanmasında tutarsızlık</li>
+                                        <li>Destek hizmetlerin yetersizliği</li>
+                                    </ul>
+                                    Bu zorlukların üstesinden gelmek için okul yönetiminin desteği, öğretmenlerin mesleki gelişim etkinliklerine katılımı ve ailelerle etkili iletişim kurulması önemlidir.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 18 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="850">
+                            <h2 class="accordion-header" id="heading18">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse18">
+                                    18. BEP'in öğrenci başarısına etkisi nedir?
+                                </button>
+                            </h2>
+                            <div id="collapse18" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP'in öğrenci başarısına olumlu etkileri:
+                                    <ul>
+                                        <li>Öğrencinin bireysel ihtiyaçlarına odaklanıldığı için akademik başarı artar</li>
+                                        <li>Öğrencinin güçlü yönleri desteklenir, zayıf yönleri geliştirilir</li>
+                                        <li>Öğrencinin özgüveni artar</li>
+                                        <li>Öğrencinin okula uyumu ve devamı artar</li>
+                                        <li>Öğrencinin sosyal becerileri gelişir</li>
+                                        <li>Öğrencinin geleceğe yönelik planları şekillenir</li>
+                                        <li>Öğrencinin bağımsız yaşam becerileri gelişir</li>
+                                    </ul>
+                                    Araştırmalar, etkili bir şekilde hazırlanan ve uygulanan BEP'in özel eğitim ihtiyacı olan öğrencilerin akademik ve sosyal başarısını önemli ölçüde artırdığını göstermektedir.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 19 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="900">
+                            <h2 class="accordion-header" id="heading19">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse19">
+                                    19. BEP hazırlarken öğretmenler arası işbirliği nasıl sağlanır?
+                                </button>
+                            </h2>
+                            <div id="collapse19" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP hazırlarken öğretmenler arası işbirliğini sağlamak için:
+                                    <ul>
+                                        <li>Düzenli BEP toplantıları yapılmalı</li>
+                                        <li>Öğretmenler arasında bilgi paylaşımı sağlanmalı</li>
+                                        <li>Ortak değerlendirme araçları kullanılmalı</li>
+                                        <li>Öğretmenler arasında iş bölümü yapılmalı</li>
+                                        <li>Destek eğitim öğretmenleri ile sınıf öğretmenleri arasında koordinasyon sağlanmalı</li>
+                                        <li>Öğretmenlerin mesleki gelişim etkinliklerine birlikte katılmaları teşvik edilmeli</li>
+                                        <li>Okul yönetimi tarafından işbirliği ortamı desteklenmeli</li>
+                                    </ul>
+                                    Etkili işbirliği, BEP'in başarısını önemli ölçüde artırır.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Soru 20 -->
+                        <div class="accordion-item faq-item" data-aos="fade-up" data-aos-delay="950">
+                            <h2 class="accordion-header" id="heading20">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse20">
+                                    20. BEP hazırlarken en sık yapılan hatalar nelerdir?
+                                </button>
+                            </h2>
+                            <div id="collapse20" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    BEP hazırlarken en sık yapılan hatalar:
+                                    <ul>
+                                        <li>Amaçların ölçülebilir ve gözlemlenebilir olmaması</li>
+                                        <li>Ailenin sürece dahil edilmemesi</li>
+                                        <li>Gerçekçi olmayan hedefler konulması</li>
+                                        <li>Değerlendirme süreçlerinin düzenli yapılmaması</li>
+                                        <li>BEP'in günlük planlara yansıtılmaması</li>
+                                        <li>Öğretmenler arasında işbirliği eksikliği</li>
+                                        <li>Kaynak ve materyal eksikliği</li>
+                                        <li>BEP'in bir formalite olarak görülmesi</li>
+                                        <li>Öğrencinin performans düzeyinin doğru belirlenmemesi</li>
+                                        <li>BEP'in esnek olmaması, değişiklik yapılamaması</li>
+                                    </ul>
+                                    Bu hatalardan kaçınmak için BEP hazırlama sürecinin tüm aşamalarına özen gösterilmeli ve sürekli iyileştirme yapılmalıdır.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Yıllık Plan Section -->
+    <section id="yillik-plan" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">BEP Yıllık Planı Nasıl Hazırlanır?</h2>
+            
+            <div class="row mb-5">
+                <div class="col-md-10 mx-auto">
+                    <div class="card" data-aos="fade-up">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>BEP Yıllık Planlama Süreci</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>BEP yıllık planı hazırlama süreci şu adımlardan oluşur:</p>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <div class="step-card">
+                                        <div class="step-number">1</div>
+                                        <h5>Veri Toplama</h5>
+                                        <p>Öğrenci hakkında mevcut verileri toplayın ve değerlendirin. Tanı, aile bilgileri, sağlık durumu, akademik başarı, sosyal davranış, iletişim becerileri, yetenekleri ve ilgileri, öğrenme biçimleri gibi konularda detaylı bilgi toplayın.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="step-card">
+                                        <div class="step-number">2</div>
+                                        <h5>Performans Belirleme</h5>
+                                        <p>Öğrencinin mevcut akademik ve gelişimsel performansını belirleyin. Gözlem, görüşme, kaba değerlendirme formları, yazılı sınavlar gibi informal değerlendirme araçları kullanın.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="step-card">
+                                        <div class="step-number">3</div>
+                                        <h5>Amaçları Belirleme</h5>
+                                        <p>Uzun ve kısa dönemli amaçları öğrencinin ihtiyaçlarına göre belirleyin. Uzun dönemli amaçlar genellikle bir eğitim öğretim yılı içerisinde öğrencinin kazanması beklenen hedefleri içerir. Kısa dönemli amaçlar ise uzun dönemli amaçlara ulaşmak için oluşturulan daha özel ve ayrıntılı hedeflerdir.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="step-card">
+                                        <div class="step-number">4</div>
+                                        <h5>Yöntem Seçme</h5>
+                                        <p>Amaçlara ulaşmak için kullanılacak öğretim yöntem ve tekniklerini seçin. Doğrudan öğretim, ayrık denemelerle öğretim, sabit bekleme süreli öğretim, fırsat öğretimi, doğal öğretim, video modelle öğretim gibi yöntemlerden uygun olanları seçin.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="step-card">
+                                        <div class="step-number">5</div>
+                                        <h5>Zaman Planlaması</h5>
+                                        <p>Amaçların gerçekleştirilmesi için bir zaman çizelgesi oluşturun. Hangi amacın ne zaman başlayıp ne zaman biteceğini, değerlendirmelerin ne zaman yapılacağını planlayın.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <div class="step-card">
+                                        <div class="step-number">6</div>
+                                        <h5>Değerlendirme Planı</h5>
+                                        <p>İlerlemeyi değerlendirmek için ölçme araçları ve zamanlaması belirleyin. Ölçüt bağımlı test, davranış kayıt formları, gözlem, grafiksel analiz gibi değerlendirme yöntemlerini planlayın.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6" data-aos="fade-right">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-table me-2"></i>Yıllık Plan Örneği</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="highlight-box">
+                                <h6>Öğrenci: Ayşe A. - 10. Sınıf</h6>
+                                <h6>Tanı: Özel Öğrenme Güçlüğü</h6>
+                                <h6>Ders: Fizik</h6>
+                            </div>
+                            
+                            <table class="table table-bordered mt-3">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Dönem</th>
+                                        <th>Uzun Dönemli Amaç</th>
+                                        <th>Değerlendirme</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1. Dönem</td>
+                                        <td>Fizik dersinde temel kavramları anlama ve uygulama</td>
+                                        <td>Aralık sonu</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2. Dönem</td>
+                                        <td>Fizik problemlerini çözme becerisi geliştirme</td>
+                                        <td>Mayıs sonu</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            
+                            <h6 class="mt-4">Kısa Dönemli Amaçlar (1. Dönem):</h6>
+                            <ul>
+                                <li>Kütle ve hacim kavramlarını ayırt etme</li>
+                                <li>Hareket çeşitlerini sınıflandırma</li>
+                                <li>Basit fizik problemlerini çözme</li>
+                                <li>Fiziksel olayları günlük hayatla ilişkilendirme</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h4 class="mb-0"><i class="fas fa-tools me-2"></i>Planlama İpuçları</h4>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item ps-0 border-0">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Amaçları öğrencinin günlük yaşamında işlevsel olacak şekilde belirleyin
+                                </li>
+                                <li class="list-group-item ps-0 border-0">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Gerçekçi zaman çizelgeleri oluşturun
+                                </li>
+                                <li class="list-group-item ps-0 border-0">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Değerlendirme yöntemlerini çeşitlendirin
+                                </li>
+                                <li class="list-group-item ps-0 border-0">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Esnek olun, gerektiğinde planı revize edin
+                                </li>
+                                <li class="list-group-item ps-0 border-0">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Tüm paydaşlarla düzenli iletişim kurun
+                                </li>
+                                <li class="list-group-item ps-0 border-0">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Destek eğitim planı ile BEP'i koordine edin
+                                </li>
+                                <li class="list-group-item ps-0 border-0">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Öğrencinin ilerlemesini düzenli olarak kaydedin
+                                </li>
+                                <li class="list-group-item ps-0 border-0">
+                                    <i class="fas fa-check text-success me-2"></i>
+                                    Başarıları kutlayın ve motive edin
+                                </li>
+                            </ul>
+                            
+                            <div class="highlight-box mt-4">
+                                <h6><i class="fas fa-exclamation-triangle text-warning me-2"></i>Önemli Not</h6>
+                                <p class="mb-0">BEP yıllık planı, destek eğitim planından farklı olarak öğrencinin okuldaki akademik programına entegre edilmiş hedefleri içerir ve ders öğretmenleri tarafından uygulanır. Destek eğitimde kazanılan becerilerin sınıf ortamına genellenmesini sağlar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h4><i class="fas fa-graduation-cap me-2"></i>BEP Rehberi</h4>
+                    <p>Lise öğretmenleri için kapsamlı Bireyselleştirilmiş Eğitim Programı rehberi.</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Hızlı Bağlantılar</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#nedir" class="text-light">BEP Nedir?</a></li>
+                        <li><a href="#hazirlama" class="text-light">Hazırlama Süreci</a></li>
+                        <li><a href="#sss" class="text-light">Sıkça Sorulan Sorular</a></li>
+                        <li><a href="#yillik-plan" class="text-light">Yıllık Plan</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>İletişim</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i> mervan.ozgun@gmail.com</li>
+                        <li><i class="fas fa-phone me-2"></i> (0224) 713 84 68</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Bursa, Türkiye</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2023 Bireyselleştirilmiş Eğitim Programı (BEP) Rehberi - Tüm Hakları Saklıdır</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Millî Eğitim Bakanlığı Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // AOS animasyonları başlatma
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Back to top butonu
+        const backToTopButton = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Navbar scroll efekti
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.pageYOffset > 50) {
+                navbar.style.padding = '10px 0';
+                navbar.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
